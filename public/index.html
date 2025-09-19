@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webfish</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Webfish</h1>
+    <p>A lightweight web UI for analysing positions with Stockfish.</p>
+  </header>
+  <main>
+    <section class="board-panel">
+      <div class="board-header">
+        <label for="fen">FEN</label>
+        <button id="load-start" type="button">Load Start Position</button>
+      </div>
+      <textarea id="fen" rows="3" spellcheck="false"></textarea>
+      <div id="board" class="board" aria-label="Chess board"></div>
+    </section>
+    <section class="controls-panel">
+      <form id="analysis-form">
+        <h2>Analysis Settings</h2>
+        <div class="form-field">
+          <label for="depth">Depth</label>
+          <input id="depth" name="depth" type="number" min="1" max="40" value="18">
+        </div>
+        <div class="form-field">
+          <label for="movetime">Move Time (ms)</label>
+          <input id="movetime" name="movetime" type="number" min="0" step="100" placeholder="Optional">
+        </div>
+        <div class="form-field">
+          <label for="skill">Skill Level (0-20)</label>
+          <input id="skill" name="skill" type="number" min="0" max="20" value="20">
+        </div>
+        <div class="form-field">
+          <label for="multipv">Lines (MultiPV)</label>
+          <input id="multipv" name="multipv" type="number" min="1" max="5" value="1">
+        </div>
+        <div class="form-field">
+          <label for="pgn">PGN (optional)</label>
+          <textarea id="pgn" name="pgn" rows="6" placeholder="Paste a game PGN here"></textarea>
+          <button id="load-pgn" type="button">Load PGN</button>
+          <small>We convert the PGN into UCI moves and set the final position automatically.</small>
+        </div>
+        <div class="form-field">
+          <label for="moves">Move list (UCI, optional)</label>
+          <textarea id="moves" name="moves" rows="3" placeholder="e2e4 e7e5 g1f3"></textarea>
+          <small>When provided, Stockfish will analyse the position derived from these moves starting from the initial position.</small>
+        </div>
+        <button id="analyze" type="submit">Analyse</button>
+      </form>
+    </section>
+    <section class="analysis-panel">
+      <h2>Latest Analysis</h2>
+      <div id="status" role="status" aria-live="polite"></div>
+      <div id="analysis-results"></div>
+    </section>
+  </main>
+  <footer>
+    <p>Ensure the Stockfish binary is accessible on your PATH or set <code>STOCKFISH_PATH</code> before starting the server.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
